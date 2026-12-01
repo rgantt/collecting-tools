@@ -352,7 +352,7 @@ def test_search_games(initialized_library, monkeypatch):
     # Mock get_game_id to avoid HTTP requests
     def mock_get_game_id(internal_id, game_name, system_name):
         raise ValueError("Mocked error")
-    monkeypatch.setattr('lib.id_retrieval.get_game_id', mock_get_game_id)
+    monkeypatch.setattr('collection.get_game_id', mock_get_game_id)
 
     # Add test games
     game1_data = {
@@ -443,7 +443,7 @@ def test_wishlist_view_and_edit(initialized_library, monkeypatch):
     # Mock get_game_id to avoid HTTP requests
     def mock_get_game_id(internal_id, game_name, system_name):
         raise ValueError("Mocked error")
-    monkeypatch.setattr('lib.id_retrieval.get_game_id', mock_get_game_id)
+    monkeypatch.setattr('collection.get_game_id', mock_get_game_id)
 
     # Add test wishlist items
     wishlist1_data = {
@@ -624,6 +624,11 @@ def test_recent_additions_with_prices(db_connection):
 
 def test_end_to_end_game_management(initialized_library, monkeypatch):
     """Test end-to-end flow of adding, searching, and editing a game in the collection."""
+    # Mock get_game_id to avoid HTTP requests
+    def mock_get_game_id(internal_id, game_name, system_name):
+        raise ValueError("Mocked error")
+    monkeypatch.setattr('collection.get_game_id', mock_get_game_id)
+
     # Mock user inputs for adding a game
     add_inputs = iter([
         "The Legend of Zelda: Tears of the Kingdom",  # title
