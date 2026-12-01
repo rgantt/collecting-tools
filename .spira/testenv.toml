@@ -1,0 +1,10 @@
+image = "docker.io/library/python:3.12-slim"
+workdir = "/work"
+timeout = 300
+# ci_entry is what a queue.local round runs on a round VM (gate::own::ci_entry); the unit tier runs the same command.
+ci_entry = "pip install -q -r requirements.txt -r requirements-dev.txt && python -m pytest -p no:cacheprovider"
+default = ["unit"]
+
+[tier.unit]
+argv = ["bash", "-c", "pip install -q -r requirements.txt -r requirements-dev.txt && python -m pytest -p no:cacheprovider"]
+timeout = 300
